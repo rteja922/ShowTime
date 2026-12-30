@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Clapperboard-with-play-button mark for the app's adaptive-icon foreground layer: an OPEN
+  clapboard (the striped top bar is hinged at its lower-left corner and rotated up/away from
+  the board, leaving a visible gap - not sitting flush on it) with a centered play triangle on
+  the board. Colors match the in-app theme (see ui/theme/Theme.kt): Marigold as the dominant
+  body color, Background as the accent color for the stripe cut-outs and play triangle.
+  Viewport is the standard 108x108dp adaptive-icon canvas; the mark is kept close to the ~66dp
+  center "safe zone" (roughly x/y 21-87) so it isn't clipped by circular/rounded-square/squircle
+  icon masks on different launchers - the raised bar's tip extends a few units past that on
+  purpose (real launcher masks have tolerance beyond the nominal safe zone at extremities).
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Board -->
+    <path
+        android:pathData="M23,52 L85,52 L85,84 A5,5 0 0 1 80,89 L28,89 A5,5 0 0 1 23,84 Z"
+        android:fillColor="#E8A33D" />
+
+    <!-- Play triangle, centered on the board -->
+    <path
+        android:pathData="M42,58 L42,82 L64,70 Z"
+        android:fillColor="#12141C" />
+
+    <!--
+      Top clapper bar - drawn flat here, then rotated as a group about a pivot near its own
+      lower-left corner (24,50), which sits right at the board's top-left edge. Rotating by
+      -18deg (Android's clockwise-positive convention, so negative lifts the right side up)
+      swings the bar's right end up and slightly left, opening a clear gap above the board
+      instead of resting flush on it.
+    -->
+    <group
+        android:pivotX="24"
+        android:pivotY="50"
+        android:rotation="-18">
+        <path
+            android:pathData="M20,40 L88,40 L88,55 L20,55 Z"
+            android:fillColor="#E8A33D" />
+        <path android:pathData="M26,40 L34,40 L34,55 L26,55 Z" android:fillColor="#12141C" />
+        <path android:pathData="M44,40 L52,40 L52,55 L44,55 Z" android:fillColor="#12141C" />
+        <path android:pathData="M62,40 L70,40 L70,55 L62,55 Z" android:fillColor="#12141C" />
+        <path android:pathData="M78,40 L86,40 L86,55 L78,55 Z" android:fillColor="#12141C" />
+    </group>
+
+    <!-- Hinge bolt, drawn on top of both the board and the bar's pivot point -->
+    <path
+        android:pathData="M24,50 m-3.5,0 a3.5,3.5 0 1,0 7,0 a3.5,3.5 0 1,0 -7,0"
+        android:fillColor="#12141C" />
+</vector>
